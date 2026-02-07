@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSL Lighting SKU Matcher</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>NSL Lighting SKU Matcher</h1>
+    <p class="subtitle">Deterministic product matching with explainable results</p>
+  </header>
+
+  <main>
+    <form id="matchForm">
+      <!-- ============================================================ -->
+      <!-- SECTION: Categorical Filters                                  -->
+      <!-- ============================================================ -->
+      <section class="form-section">
+        <h2>Product Requirements</h2>
+        <div class="field-grid">
+
+          <div class="field-group">
+            <label for="product_type">Product Type</label>
+            <div class="field-row">
+              <select id="product_type" name="product_type"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_product_type" checked> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="mounting">Mounting</label>
+            <div class="field-row">
+              <select id="mounting" name="mounting"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_mounting" checked> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="shape">Shape</label>
+            <div class="field-row">
+              <select id="shape" name="shape"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_shape"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="voltage">Voltage</label>
+            <div class="field-row">
+              <select id="voltage" name="voltage"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_voltage" checked> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="dimming">Dimming</label>
+            <div class="field-row">
+              <select id="dimming" name="dimming"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_dimming"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="ip_rating">Min IP Rating</label>
+            <div class="field-row">
+              <select id="ip_rating" name="ip_rating"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_ip_rating" checked> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="environment">Environment</label>
+            <div class="field-row">
+              <select id="environment" name="environment"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_environment"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="led_type">LED Type</label>
+            <div class="field-row">
+              <select id="led_type" name="led_type"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_led_type"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="driver_brand">Driver Brand</label>
+            <div class="field-row">
+              <select id="driver_brand" name="driver_brand"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_driver_brand"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="driver_origin">Driver Origin</label>
+            <div class="field-row">
+              <select id="driver_origin" name="driver_origin"><option value="">Any</option></select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_driver_origin"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="emergency">Emergency</label>
+            <div class="field-row">
+              <select id="emergency" name="emergency">
+                <option value="">Any</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+              <label class="hard-toggle" title="Must match (hard constraint)">
+                <input type="checkbox" name="hard_emergency"> Must
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION: Numeric Specs + Tolerances                           -->
+      <!-- ============================================================ -->
+      <section class="form-section">
+        <h2>Performance &amp; Dimensions</h2>
+        <div class="field-grid">
+
+          <div class="field-group numeric-group">
+            <label for="wattage">Wattage (W)</label>
+            <div class="field-row">
+              <input type="number" id="wattage" name="wattage" step="any" placeholder="e.g. 10">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="wattage_tol_pct" value="10" step="1" min="0" class="tol-input">
+                <span>%</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_wattage"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="lumens">Lumens (lm)</label>
+            <div class="field-row">
+              <input type="number" id="lumens" name="lumens" step="any" placeholder="e.g. 1000">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="lumens_tol_pct" value="10" step="1" min="0" class="tol-input">
+                <span>%</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_lumens"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="cct">Color Temp (K)</label>
+            <div class="field-row">
+              <input type="number" id="cct" name="cct" step="100" placeholder="e.g. 4000">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="cct_tol_abs" value="200" step="50" min="0" class="tol-input">
+                <span>K</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_cct"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="cutout_mm">Cutout (mm)</label>
+            <div class="field-row">
+              <input type="number" id="cutout_mm" name="cutout_mm" step="any" placeholder="e.g. 70">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="cutout_tol_mm" value="2" step="1" min="0" class="tol-input">
+                <span>mm</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_cutout"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="width_mm">Width (mm)</label>
+            <div class="field-row">
+              <input type="number" id="width_mm" name="width_mm" step="any" placeholder="e.g. 600">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="width_tol_mm" value="5" step="1" min="0" class="tol-input">
+                <span>mm</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_width"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="height_mm">Height (mm)</label>
+            <div class="field-row">
+              <input type="number" id="height_mm" name="height_mm" step="any" placeholder="e.g. 50">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="height_tol_mm" value="5" step="1" min="0" class="tol-input">
+                <span>mm</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_height"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="diameter_mm">Diameter (mm)</label>
+            <div class="field-row">
+              <input type="number" id="diameter_mm" name="diameter_mm" step="any" placeholder="e.g. 75">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="diameter_tol_mm" value="5" step="1" min="0" class="tol-input">
+                <span>mm</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_diameter"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="length_mm">Length (mm)</label>
+            <div class="field-row">
+              <input type="number" id="length_mm" name="length_mm" step="any" placeholder="e.g. 1200">
+              <div class="tolerance">
+                <span>&plusmn;</span>
+                <input type="number" name="length_tol_mm" value="10" step="1" min="0" class="tol-input">
+                <span>mm</span>
+              </div>
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_length"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group numeric-group">
+            <label for="price_max">Max Price (SAR)</label>
+            <div class="field-row">
+              <input type="number" id="price_max" name="price_max" step="any" placeholder="e.g. 200">
+              <label class="hard-toggle">
+                <input type="checkbox" name="hard_price"> Must
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="prefer_cheapest">Prefer Cheapest</label>
+            <div class="field-row">
+              <select id="prefer_cheapest" name="prefer_cheapest">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- ACTIONS                                                       -->
+      <!-- ============================================================ -->
+      <div class="form-actions">
+        <button type="submit" id="matchBtn">Find Best Match</button>
+        <button type="reset" id="resetBtn">Reset</button>
+      </div>
+    </form>
+
+    <!-- ============================================================ -->
+    <!-- RESULTS                                                       -->
+    <!-- ============================================================ -->
+    <section id="results" class="results-section" style="display:none;">
+      <h2>Results</h2>
+      <div id="resultsMeta" class="results-meta"></div>
+      <div id="relaxationNotice" class="relaxation-notice" style="display:none;"></div>
+      <div id="bestMatch" class="result-card best-match"></div>
+      <div id="alternatives" class="alternatives-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" id="showLogs">Query Logs</a> |
+    <a href="#" id="showGapReport">Gap Report</a>
+    <div id="logPanel" class="log-panel" style="display:none;"></div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
